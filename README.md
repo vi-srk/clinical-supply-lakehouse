@@ -68,7 +68,9 @@ Two planes run underneath every stage:
 | Reliability | Idempotent Delta `MERGE`, checkpointed streaming, safe backfills |
 | Data quality | Pipeline expectations, dbt tests, quarantine tables, data contracts enforced in CI |
 | Governance | Unity Catalog owners, PII/PHI tags, ABAC column masks, lineage, audit queries |
-| Security | Group-based least-privilege grants, secrets never in code |
+| Security | Group-based least-privilege grants, secrets never in code, secret scanning and dependency audits in CI, Dependabot updates |
+| Privacy | [Privacy impact assessment](docs/privacy/privacy-impact-assessment.md), pseudonymisation, data minimisation, retention and right-to-erasure procedures |
+| AI governance | [Model card](docs/ai/model-card-catalog-assistant.md) and [AI risk register](docs/ai/ai-risk-register.md) mapped to NIST AI RMF and EU AI Act risk tiers |
 | Engineering | Python package with tests, linting, CI on every pull request, IaC-style deployment |
 | Cost & performance | Liquid clustering, serverless vs classic compute decisions, cost dashboard from `system.billing` |
 
@@ -84,6 +86,8 @@ Two planes run underneath every stage:
 ├── orchestration/         # Airflow DAGs (local Docker stack)
 ├── tests/                 # pytest unit tests
 ├── docs/adr/              # Architecture decision records
+├── docs/privacy/          # Privacy impact assessment
+├── docs/ai/               # AI model card and AI risk register
 ├── scripts/               # Tooling (e.g. contract validation)
 ├── databricks.yml         # Databricks Asset Bundle
 └── .github/workflows/     # CI: lint, test, validate contracts
@@ -114,6 +118,7 @@ uv run python scripts/validate_contracts.py
 - [ ] **Phase 4** — dbt Gold models with contracts; Airflow orchestration
 - [ ] **Phase 5** — Governance: PII tagging, ABAC masks, lineage, audit dashboard
 - [ ] **Phase 6** — Fabric semantic model + AI "ask the catalog" assistant
+- [ ] **Phase 7** — AI governance: model card, AI risk register, AI impact assessment, audited AI access
 
 ## Architecture decisions
 
